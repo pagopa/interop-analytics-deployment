@@ -1300,3 +1300,19 @@ data:
   V18__add_waiting_for_approval_reason_to_purpose_version.sql: |-
     ALTER TABLE domains.purpose_version
       ADD COLUMN waiting_for_approval_reason VARCHAR(2048);
+
+  V19__add_columns_for_new_operators_second_release.sql: |-
+    ALTER TABLE domains.purpose
+      ADD COLUMN risk_analysis_review_mode VARCHAR(2048);
+
+    ALTER TABLE domains.purpose
+      ADD COLUMN reviewer_workflow_signed_at TIMESTAMP WITH TIME ZONE;
+
+    ALTER TABLE domains.purpose
+      ADD COLUMN reviewer_workflow_rejected_by VARCHAR(36);
+
+    ALTER TABLE domains.purpose
+      ADD COLUMN reviewer_workflow_rejected_at TIMESTAMP WITH TIME ZONE;
+
+    ALTER TABLE domains.purpose_risk_analysis_reviewer
+      ADD COLUMN sent_to_reviewer_at TIMESTAMP WITH TIME ZONE;
