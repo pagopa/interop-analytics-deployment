@@ -1296,8 +1296,12 @@ data:
       
     ALTER TABLE domains.eservice_descriptor_template_version_ref
       ALTER COLUMN contact_email TYPE VARCHAR(65535);
+  
+  V18__add_waiting_for_approval_reason_to_purpose_version.sql: |-
+    ALTER TABLE domains.purpose_version
+      ADD COLUMN waiting_for_approval_reason VARCHAR(2048);
 
-  V18__add_columns_for_new_operators_second_release.sql: |-
+  V19__add_columns_for_new_operators_second_release.sql: |-
     ALTER TABLE domains.purpose
       ADD COLUMN risk_analysis_review_mode VARCHAR(2048);
 
