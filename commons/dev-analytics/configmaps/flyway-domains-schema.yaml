@@ -1316,3 +1316,13 @@ data:
 
     ALTER TABLE domains.purpose_risk_analysis_reviewer
       ADD COLUMN sent_to_reviewer_at TIMESTAMP WITH TIME ZONE;
+
+  V20__Add_Subunit_Propagation_Enabled_Attribute.sql: |-
+    ALTER TABLE "${NAMESPACE}_attribute".attribute
+      ADD COLUMN IF NOT EXISTS subunit_propagation_enabled BOOLEAN;
+
+  V21__Add_Tenant_Hierarchy.sql: |-
+    ALTER TABLE domains.tenant
+      ADD COLUMN IF NOT EXISTS parent_tenant_id VARCHAR(36);
+    ALTER TABLE domains.tenant
+      ADD COLUMN IF NOT EXISTS root_tenant_id VARCHAR(36);
