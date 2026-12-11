@@ -5,7 +5,7 @@ metadata:
   namespace: dev-analytics
 data:
   V1__domains_Schema.sql: |-
-    CREATE SCHEMA IF NOT EXISTS domains;
+    CREATE SCHEMA domains;
 
     GRANT USAGE ON SCHEMA domains TO 
       ${NAMESPACE}_domains_analytics_writer_user;
@@ -16,7 +16,7 @@ data:
     GRANT CREATE, ALTER, DROP ON SCHEMA domains TO 
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.attribute (
+    CREATE TABLE domains.attribute (
       id VARCHAR(36),
       metadata_version INTEGER NOT NULL,
       code VARCHAR(2048),
@@ -274,7 +274,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.agreement_contract TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose (
+    CREATE TABLE domains.purpose (
       id VARCHAR(36),
       metadata_version INTEGER NOT NULL,
       eservice_id VARCHAR(36) NOT NULL,
@@ -295,7 +295,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_risk_analysis_form (
+    CREATE TABLE domains.purpose_risk_analysis_form (
       id VARCHAR(36),
       purpose_id VARCHAR(36) NOT NULL,
       metadata_version INTEGER NOT NULL,
@@ -308,7 +308,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_risk_analysis_form TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_risk_analysis_answer (
+    CREATE TABLE domains.purpose_risk_analysis_answer (
       id VARCHAR(36),
       purpose_id VARCHAR(36) NOT NULL REFERENCES domains.purpose(id),
       metadata_version INTEGER NOT NULL,
@@ -324,7 +324,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_risk_analysis_answer TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_version (
+    CREATE TABLE domains.purpose_version (
       id VARCHAR(36),
       purpose_id VARCHAR(36) NOT NULL REFERENCES domains.purpose(id),
       metadata_version INTEGER NOT NULL,
@@ -342,7 +342,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_version TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_version_document (
+    CREATE TABLE domains.purpose_version_document (
       id VARCHAR(36),
       purpose_id VARCHAR(36) NOT NULL REFERENCES domains.purpose(id),
       metadata_version INTEGER NOT NULL,
@@ -357,7 +357,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_version_document TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.delegation (
+    CREATE TABLE domains.delegation (
       id VARCHAR(36),
       metadata_version INTEGER NOT NULL,
       delegator_id VARCHAR(36) NOT NULL,
@@ -375,7 +375,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.delegation TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.delegation_stamp (
+    CREATE TABLE domains.delegation_stamp (
       delegation_id VARCHAR(36) NOT NULL REFERENCES domains.delegation (id),
       metadata_version INTEGER NOT NULL,
       who VARCHAR(36) NOT NULL,
@@ -388,7 +388,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.delegation_stamp TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.delegation_contract_document (
+    CREATE TABLE domains.delegation_contract_document (
       id VARCHAR(36),
       delegation_id VARCHAR(36) NOT NULL REFERENCES domains.delegation (id),
       metadata_version INTEGER NOT NULL,
@@ -406,7 +406,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.delegation_contract_document TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.tenant (
+    CREATE TABLE domains.tenant (
       id VARCHAR(36),
       metadata_version INTEGER NOT NULL,
       kind VARCHAR(2048),
@@ -425,7 +425,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.tenant TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.tenant_mail (
+    CREATE TABLE domains.tenant_mail (
       id VARCHAR(2048),
       tenant_id VARCHAR(36) NOT NULL REFERENCES domains.tenant (id),
       metadata_version INTEGER NOT NULL,
@@ -440,7 +440,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.tenant_mail TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.tenant_certified_attribute (
+    CREATE TABLE domains.tenant_certified_attribute (
       attribute_id VARCHAR(36) NOT NULL,
       tenant_id VARCHAR(36) NOT NULL REFERENCES domains.tenant (id),
       metadata_version INTEGER NOT NULL,
@@ -453,7 +453,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.tenant_certified_attribute TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.tenant_declared_attribute (
+    CREATE TABLE domains.tenant_declared_attribute (
       attribute_id VARCHAR(36),
       tenant_id VARCHAR(36) NOT NULL REFERENCES domains.tenant (id),
       metadata_version INTEGER NOT NULL,
@@ -467,7 +467,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.tenant_declared_attribute TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.tenant_verified_attribute (
+    CREATE TABLE domains.tenant_verified_attribute (
       attribute_id VARCHAR(36),
       tenant_id VARCHAR(36) NOT NULL REFERENCES domains.tenant (id),
       metadata_version INTEGER NOT NULL,
@@ -479,7 +479,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.tenant_verified_attribute TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.tenant_verified_attribute_verifier (
+    CREATE TABLE domains.tenant_verified_attribute_verifier (
       tenant_id VARCHAR(36) NOT NULL REFERENCES domains.tenant (id),
       metadata_version INTEGER NOT NULL,
       tenant_verifier_id VARCHAR(36) NOT NULL,
@@ -496,7 +496,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.tenant_verified_attribute_verifier TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.tenant_verified_attribute_revoker (
+    CREATE TABLE domains.tenant_verified_attribute_revoker (
       tenant_id VARCHAR(36) NOT NULL REFERENCES domains.tenant (id),
       metadata_version INTEGER NOT NULL,
       tenant_revoker_id VARCHAR(36) NOT NULL,
@@ -514,7 +514,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.tenant_verified_attribute_revoker TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.tenant_feature (
+    CREATE TABLE domains.tenant_feature (
       tenant_id VARCHAR(36) NOT NULL REFERENCES domains.tenant (id),
       metadata_version INTEGER NOT NULL,
       kind VARCHAR(2048) NOT NULL,
@@ -527,7 +527,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.tenant_feature TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.client (
+    CREATE TABLE domains.client (
       id VARCHAR(36),
       metadata_version INTEGER NOT NULL,
       consumer_id VARCHAR(36) NOT NULL,
@@ -543,7 +543,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.client TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.client_user (
+    CREATE TABLE domains.client_user (
       metadata_version INTEGER NOT NULL,
       client_id VARCHAR(36) NOT NULL REFERENCES domains.client (id),
       user_id VARCHAR(36) NOT NULL,
@@ -554,7 +554,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.client_user TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.client_purpose (
+    CREATE TABLE domains.client_purpose (
       metadata_version INTEGER NOT NULL,
       client_id VARCHAR(36) NOT NULL REFERENCES domains.client (id),
       purpose_id VARCHAR(36) NOT NULL,
@@ -565,7 +565,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.client_purpose TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.client_key (
+    CREATE TABLE domains.client_key (
       metadata_version INTEGER NOT NULL,
       client_id VARCHAR(36) NOT NULL REFERENCES domains.client (id),
       user_id VARCHAR(36),
@@ -583,7 +583,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.client_key TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.producer_keychain (
+    CREATE TABLE domains.producer_keychain (
       id VARCHAR(36),
       metadata_version INTEGER NOT NULL,
       producer_id VARCHAR(36) NOT NULL,
@@ -597,7 +597,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.producer_keychain TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.producer_keychain_user (
+    CREATE TABLE domains.producer_keychain_user (
       metadata_version INTEGER NOT NULL,
       producer_keychain_id VARCHAR(36) NOT NULL REFERENCES domains.producer_keychain (id),
       user_id VARCHAR(36) NOT NULL,
@@ -608,7 +608,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.producer_keychain_user TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.producer_keychain_eservice (
+    CREATE TABLE domains.producer_keychain_eservice (
       metadata_version INTEGER NOT NULL,
       producer_keychain_id VARCHAR(36) NOT NULL REFERENCES domains.producer_keychain (id),
       eservice_id VARCHAR(36) NOT NULL,
@@ -619,7 +619,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.producer_keychain_eservice TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.producer_keychain_key (
+    CREATE TABLE domains.producer_keychain_key (
       metadata_version INTEGER NOT NULL,
       producer_keychain_id VARCHAR(36) NOT NULL REFERENCES domains.producer_keychain (id),
       user_id VARCHAR(36) NOT NULL,
@@ -636,7 +636,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.producer_keychain_key TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.eservice_template (
+    CREATE TABLE domains.eservice_template (
       id VARCHAR(36),
       metadata_version INTEGER NOT NULL,
       creator_id VARCHAR(36) NOT NULL,
@@ -654,7 +654,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.eservice_template TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.eservice_template_version (
+    CREATE TABLE domains.eservice_template_version (
       id VARCHAR(36),
       eservice_template_id VARCHAR(36) NOT NULL REFERENCES domains.eservice_template (id),
       metadata_version INTEGER NOT NULL,
@@ -676,7 +676,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.eservice_template_version TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.eservice_template_version_interface (
+    CREATE TABLE domains.eservice_template_version_interface (
       id VARCHAR(36),
       eservice_template_id VARCHAR(36) NOT NULL REFERENCES domains.eservice_template (id),
       metadata_version INTEGER NOT NULL,
@@ -694,7 +694,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.eservice_template_version_interface TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.eservice_template_version_document (
+    CREATE TABLE domains.eservice_template_version_document (
       id VARCHAR(36),
       eservice_template_id VARCHAR(36) NOT NULL REFERENCES domains.eservice_template (id),
       metadata_version INTEGER NOT NULL,
@@ -712,7 +712,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.eservice_template_version_document TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.eservice_template_version_attribute (
+    CREATE TABLE domains.eservice_template_version_attribute (
       attribute_id VARCHAR(36) NOT NULL,
       eservice_template_id VARCHAR(36) NOT NULL REFERENCES domains.eservice_template (id),
       metadata_version INTEGER NOT NULL,
@@ -727,7 +727,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.eservice_template_version_attribute TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.eservice_template_risk_analysis (
+    CREATE TABLE domains.eservice_template_risk_analysis (
       id VARCHAR(36),
       eservice_template_id VARCHAR(36) NOT NULL REFERENCES domains.eservice_template (id),
       metadata_version INTEGER NOT NULL,
@@ -743,7 +743,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.eservice_template_risk_analysis TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.eservice_template_risk_analysis_answer (
+    CREATE TABLE domains.eservice_template_risk_analysis_answer (
       id VARCHAR(36),
       eservice_template_id VARCHAR(36) NOT NULL REFERENCES domains.eservice_template (id),
       metadata_version INTEGER NOT NULL,
@@ -769,7 +769,7 @@ data:
     ALTER TABLE domains.purpose 
     ADD COLUMN purpose_template_id VARCHAR(36);
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_template (
+    CREATE TABLE domains.purpose_template (
       id VARCHAR(36),
       metadata_version INTEGER NOT NULL,
       target_description VARCHAR(2048) NOT NULL,  
@@ -790,7 +790,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_template TO
           ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_template_eservice_descriptor (
+    CREATE TABLE domains.purpose_template_eservice_descriptor (
       metadata_version INTEGER NOT NULL,
       purpose_template_id VARCHAR(36) NOT NULL REFERENCES domains.purpose_template (id),
       eservice_id VARCHAR(36),
@@ -803,7 +803,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_template_eservice_descriptor TO
           ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_template_risk_analysis_form (
+    CREATE TABLE domains.purpose_template_risk_analysis_form (
       id VARCHAR(36),
       purpose_template_id VARCHAR(36) NOT NULL REFERENCES domains.purpose_template (id),
       metadata_version INTEGER NOT NULL,
@@ -816,7 +816,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_template_risk_analysis_form TO
           ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_template_risk_analysis_answer (
+    CREATE TABLE domains.purpose_template_risk_analysis_answer (
       id VARCHAR(36),
       purpose_template_id VARCHAR(36) NOT NULL REFERENCES domains.purpose_template (id),
       metadata_version INTEGER NOT NULL,
@@ -833,7 +833,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_template_risk_analysis_answer TO
           ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_template_risk_analysis_answer_annotation (
+    CREATE TABLE domains.purpose_template_risk_analysis_answer_annotation (
       id VARCHAR(36),
       purpose_template_id VARCHAR(36) NOT NULL REFERENCES domains.purpose_template (id),
       metadata_version INTEGER NOT NULL,
@@ -847,7 +847,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_template_risk_analysis_answer_annotation TO
           ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_template_risk_analysis_answer_annotation_document (
+    CREATE TABLE domains.purpose_template_risk_analysis_answer_annotation_document (
       id VARCHAR(36),
       purpose_template_id VARCHAR(36) NOT NULL REFERENCES domains.purpose_template (id),
       metadata_version INTEGER NOT NULL,
@@ -868,7 +868,7 @@ data:
     ALTER TABLE domains.eservice ADD COLUMN personal_data BOOLEAN;
     ALTER TABLE domains.eservice_template ADD COLUMN personal_data BOOLEAN;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_version_stamp (
+    CREATE TABLE domains.purpose_version_stamp (
       purpose_id VARCHAR(36) NOT NULL REFERENCES domains.purpose(id),
       purpose_version_id VARCHAR(36) NOT NULL REFERENCES domains.purpose_version(id),
       metadata_version INTEGER NOT NULL,
@@ -887,7 +887,7 @@ data:
     ALTER TABLE domains.agreement_contract
       ADD COLUMN signed_at TIMESTAMP WITH TIME ZONE;
 
-    CREATE TABLE IF NOT EXISTS domains.agreement_signed_contract (
+    CREATE TABLE domains.agreement_signed_contract (
       id VARCHAR(36),
       agreement_id VARCHAR(36) UNIQUE NOT NULL REFERENCES domains.agreement(id),
       metadata_version INTEGER NOT NULL,
@@ -904,7 +904,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.agreement_signed_contract TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_version_signed_document (
+    CREATE TABLE domains.purpose_version_signed_document (
       id VARCHAR(36),
       purpose_id VARCHAR(36) NOT NULL REFERENCES domains.purpose(id),
       metadata_version INTEGER NOT NULL,
@@ -920,7 +920,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_version_signed_document TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.delegation_signed_contract_document (
+    CREATE TABLE domains.delegation_signed_contract_document (
       id VARCHAR(36),
       delegation_id VARCHAR(36) NOT NULL REFERENCES domains.delegation (id),
       metadata_version INTEGER NOT NULL,
@@ -941,7 +941,7 @@ data:
 
   V6__fix_previous_missing_tables_and_added_purposetemplate_document_tables.sql:
     |-
-    CREATE TABLE IF NOT EXISTS domains.purpose_template (
+    CREATE TABLE domains.purpose_template (
       id VARCHAR(36),
       metadata_version INTEGER NOT NULL,
       target_description VARCHAR(2048) NOT NULL,  
@@ -962,7 +962,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_template TO
           ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_template_eservice_descriptor (
+    CREATE TABLE domains.purpose_template_eservice_descriptor (
       metadata_version INTEGER NOT NULL,
       purpose_template_id VARCHAR(36) NOT NULL REFERENCES domains.purpose_template (id),
       eservice_id VARCHAR(36),
@@ -975,7 +975,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_template_eservice_descriptor TO
           ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_template_risk_analysis_form (
+    CREATE TABLE domains.purpose_template_risk_analysis_form (
       id VARCHAR(36),
       purpose_template_id VARCHAR(36) NOT NULL REFERENCES domains.purpose_template (id),
       metadata_version INTEGER NOT NULL,
@@ -988,7 +988,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_template_risk_analysis_form TO
           ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_template_risk_analysis_answer (
+    CREATE TABLE domains.purpose_template_risk_analysis_answer (
       id VARCHAR(36),
       purpose_template_id VARCHAR(36) NOT NULL REFERENCES domains.purpose_template (id),
       metadata_version INTEGER NOT NULL,
@@ -1005,7 +1005,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_template_risk_analysis_answer TO
           ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_template_risk_analysis_answer_annotation (
+    CREATE TABLE domains.purpose_template_risk_analysis_answer_annotation (
       id VARCHAR(36),
       purpose_template_id VARCHAR(36) NOT NULL REFERENCES domains.purpose_template (id),
       metadata_version INTEGER NOT NULL,
@@ -1019,7 +1019,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_template_risk_analysis_answer_annotation TO
           ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_template_risk_analysis_answer_annotation_document (
+    CREATE TABLE domains.purpose_template_risk_analysis_answer_annotation_document (
       id VARCHAR(36),
       purpose_template_id VARCHAR(36) NOT NULL REFERENCES domains.purpose_template (id),
       metadata_version INTEGER NOT NULL,
@@ -1036,7 +1036,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_template_risk_analysis_answer_annotation_document TO
           ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.agreement_signed_contract (
+    CREATE TABLE domains.agreement_signed_contract (
       id VARCHAR(36),
       agreement_id VARCHAR(36) UNIQUE NOT NULL REFERENCES domains.agreement(id),
       metadata_version INTEGER NOT NULL,
@@ -1053,7 +1053,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.agreement_signed_contract TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_template_risk_analysis_form_document (
+    CREATE TABLE domains.purpose_template_risk_analysis_form_document (
       id VARCHAR(36),
       purpose_template_id VARCHAR(36) NOT NULL REFERENCES domains.purpose_template (id),
       metadata_version INTEGER NOT NULL,
@@ -1069,7 +1069,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.purpose_template_risk_analysis_form_document TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_template_risk_analysis_form_signed_document (
+    CREATE TABLE domains.purpose_template_risk_analysis_form_signed_document (
       id VARCHAR(36),
       purpose_template_id VARCHAR(36) NOT NULL REFERENCES domains.purpose_template (id),
       metadata_version INTEGER NOT NULL,
@@ -1132,7 +1132,7 @@ data:
     ALTER TABLE domains.eservice_template_version_interface
       ADD COLUMN kind VARCHAR(2048);
 
-    CREATE TABLE IF NOT EXISTS domains.eservice_descriptor_async_exchange_properties (
+    CREATE TABLE domains.eservice_descriptor_async_exchange_properties (
       eservice_id VARCHAR(36) NOT NULL REFERENCES domains.eservice (id),
       metadata_version INTEGER NOT NULL,
       descriptor_id VARCHAR(36) NOT NULL REFERENCES domains.eservice_descriptor (id),
@@ -1148,7 +1148,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.eservice_descriptor_async_exchange_properties TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.eservice_template_version_async_exchange_properties (
+    CREATE TABLE domains.eservice_template_version_async_exchange_properties (
       eservice_template_id VARCHAR(36) NOT NULL REFERENCES domains.eservice_template (id),
       metadata_version INTEGER NOT NULL,
       version_id VARCHAR(36) NOT NULL REFERENCES domains.eservice_template_version (id),
@@ -1203,7 +1203,7 @@ data:
     ALTER TABLE domains.eservice_template_version_attribute
       ADD COLUMN certified_discrete_comparator VARCHAR;
 
-    CREATE TABLE IF NOT EXISTS domains.tenant_remote_id (
+    CREATE TABLE domains.tenant_remote_id (
       tenant_id VARCHAR(36) NOT NULL REFERENCES domains.tenant (id),
       metadata_version INTEGER NOT NULL,
       origin VARCHAR(2048) NOT NULL,
@@ -1216,7 +1216,7 @@ data:
     GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE domains.tenant_remote_id TO
       ${NAMESPACE}_domains_analytics_writer_user;
 
-    CREATE TABLE IF NOT EXISTS domains.tenant_certified_discrete_attribute (
+    CREATE TABLE domains.tenant_certified_discrete_attribute (
       attribute_id VARCHAR(36) NOT NULL,
       tenant_id VARCHAR(36) NOT NULL REFERENCES domains.tenant (id),
       metadata_version INTEGER NOT NULL,
@@ -1234,7 +1234,7 @@ data:
     ALTER TABLE domains.eservice
       ADD COLUMN archiving_reason VARCHAR(2048);
 
-    CREATE TABLE IF NOT EXISTS domains.eservice_descriptor_archiving_schedule (
+    CREATE TABLE domains.eservice_descriptor_archiving_schedule (
       eservice_id VARCHAR(36) NOT NULL REFERENCES domains.eservice (id),
       metadata_version INTEGER NOT NULL,
       descriptor_id VARCHAR(36) NOT NULL REFERENCES domains.eservice_descriptor (id),
@@ -1264,7 +1264,7 @@ data:
     ALTER TABLE domains.purpose
       ADD COLUMN reviewer_workflow_sent_to_reviewer_at TIMESTAMP WITH TIME ZONE;
 
-    CREATE TABLE IF NOT EXISTS domains.purpose_risk_analysis_reviewer (
+    CREATE TABLE domains.purpose_risk_analysis_reviewer (
       purpose_id VARCHAR(36) NOT NULL REFERENCES domains.purpose(id),
       metadata_version INTEGER NOT NULL,
       reviewer_id VARCHAR(36) NOT NULL,
@@ -1319,10 +1319,10 @@ data:
 
   V20__Add_Subunit_Propagation_Enabled_Attribute.sql: |-
     ALTER TABLE domains.attribute
-      ADD COLUMN IF NOT EXISTS subunit_propagation_enabled BOOLEAN;
+      ADD COLUMN subunit_propagation_enabled BOOLEAN;
 
   V21__Add_Tenant_Hierarchy.sql: |-
     ALTER TABLE domains.tenant
-      ADD COLUMN IF NOT EXISTS parent_tenant_id VARCHAR(36);
+      ADD COLUMN parent_tenant_id VARCHAR(36);
     ALTER TABLE domains.tenant
-      ADD COLUMN IF NOT EXISTS root_tenant_id VARCHAR(36);
+      ADD COLUMN root_tenant_id VARCHAR(36);
